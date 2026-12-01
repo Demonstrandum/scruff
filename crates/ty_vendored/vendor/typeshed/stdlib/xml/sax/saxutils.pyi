@@ -36,6 +36,7 @@ strings; each key will be replaced with its corresponding value.
 """
 
 class XMLGenerator(handler.ContentHandler):
+    """Content handler which writes the events back as an XML document."""
     def __init__(
         self,
         out: TextIOBase | RawIOBase | StreamWriter | StreamReaderWriter | SupportsWrite[bytes] | None = None,

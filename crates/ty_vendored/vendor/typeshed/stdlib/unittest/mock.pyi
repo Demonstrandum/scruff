@@ -300,6 +300,8 @@ method call:
 >>> mock.configure_mock(**attrs)
 """
     return_value: Any
+    """The value to be returned when the mock is called."""
+    
     side_effect: Any
     called: bool
     call_count: int

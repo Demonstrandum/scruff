@@ -415,7 +415,8 @@ class BinaryWriter:
         """Total samples written"""
     # Added in Python 3.15.1.
     @property
-    def limit_reached(self) -> bool: ...
+    def limit_reached(self) -> bool:
+        """A format limit was reached; the collected samples can still be finalized"""
     def write_sample(self, stack_frames: list[InterpreterInfo], timestamp_us: int) -> None:
         """Write a sample to the binary file.
 
@@ -431,7 +432,8 @@ Arguments:
         sample_rate: FloatInt,
         error_rate: FloatInt | None = None,
         missed_samples: FloatInt | None = None,
-    ) -> None: ...
+    ) -> None:
+        """Store measured profile statistics in the binary file."""
     def finalize(self) -> None:
         """Finalize and close the binary file.
 
