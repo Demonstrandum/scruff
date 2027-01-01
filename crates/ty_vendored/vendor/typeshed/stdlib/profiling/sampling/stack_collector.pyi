@@ -68,7 +68,8 @@ class FlamegraphCollector(StackTraceCollector):
         mode: int | None = None,
     ) -> None:
         """Set profiling statistics to include in flamegraph data."""
-    def set_replay_stats(self, info: SupportsGet[str, FloatInt | None]) -> None: ...
+    def set_replay_stats(self, info: SupportsGet[str, FloatInt | None]) -> None:
+        """Restore measured statistics stored in a binary profile."""
     def set_mode(self, mode: int | None) -> None: ...
     def export(self, filename: StrOrBytesPath) -> None: ...
     def process_frames(self, frames: Sequence[_Frame], thread_id: int, weight: int = 1) -> None:

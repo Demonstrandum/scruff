@@ -77,7 +77,8 @@ class TaskInfo(structseq[object], tuple[int, str, list[CoroInfo], list[CoroInfo]
     def awaited_by(self) -> list[CoroInfo]:
         """Tasks awaiting this task"""
     @property
-    def is_future(self) -> bool: ...
+    def is_future(self) -> bool:
+        """Whether this node is a plain Future rather than a Task"""
 
 @final
 class ThreadInfo(structseq[object], tuple[int, int, list[_Frame]]):
@@ -417,7 +418,8 @@ class BinaryWriter:
         """Total samples written"""
     # Added in Python 3.15.1.
     @property
-    def limit_reached(self) -> bool: ...
+    def limit_reached(self) -> bool:
+        """A format limit was reached; the collected samples can still be finalized"""
     def write_sample(self, stack_frames: list[InterpreterInfo], timestamp_us: int) -> None:
         """Write a sample to the binary file.
 
@@ -433,7 +435,8 @@ Arguments:
         sample_rate: FloatInt,
         error_rate: FloatInt | None = None,
         missed_samples: FloatInt | None = None,
-    ) -> None: ...
+    ) -> None:
+        """Store measured profile statistics in the binary file."""
     def finalize(self) -> None:
         """Finalize and close the binary file.
 
